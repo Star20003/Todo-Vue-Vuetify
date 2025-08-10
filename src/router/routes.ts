@@ -46,30 +46,30 @@ const router = createRouter({
   routes,
 })
 
-router.beforeEach((to, from, next) => {
-  const userStore = useUserStore();
-  userStore.loadFromStorage();
+// router.beforeEach((to, from, next) => {
+//   const userStore = useUserStore();
+//   userStore.loadFromStorage();
 
-  const hasUsers = userStore.userDataList.length > 0;
-  const isLoggedIn = !!userStore.currentUser;
+//   const hasUsers = userStore.userDataList.length > 0;
+//   const isLoggedIn = !!userStore.currentUser;
 
-  const protectedRoutes = ['/welcome', '/todo/newtask'];
-  if (protectedRoutes.includes(to.path) && !isLoggedIn) {
-    return next('/auth/login');
-  }
+//   const protectedRoutes = ['/welcome', '/todo/newtask'];
+//   if (protectedRoutes.includes(to.path) && !isLoggedIn) {
+//     return next('/auth/login');
+//   }
 
-  // If user is logged in, redirect from auth pages to welcome
-  if (isLoggedIn && (to.path === '/auth/login' || to.path === '/auth/register')) {
-    return next('/welcome');
-  }
+//   // If user is logged in, redirect from auth pages to welcome
+//   if (isLoggedIn && (to.path === '/auth/login' || to.path === '/auth/register')) {
+//     return next('/welcome');
+//   }
 
-  // If returning user (has registered before) and trying to access start/register, redirect to login
-  if (hasUsers && (to.path === '/' || to.path === '/auth/register')) {
-    return next('/auth/login');
-  }
+//   // If returning user (has registered before) and trying to access start/register, redirect to login
+//   if (hasUsers && (to.path === '/' || to.path === '/auth/register')) {
+//     return next('/auth/login');
+//   }
 
-  // Allow navigation for all other cases
-  next();
-});
+//   // Allow navigation for all other cases
+//   next();
+// }); 
 
 export default router

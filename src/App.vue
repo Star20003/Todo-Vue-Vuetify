@@ -1,5 +1,5 @@
 <template>
-  <v-app fluid class="flex justify-center items-center">
+  <v-app fluid class="d-flex justify-center align-center">
     <layout />
   </v-app>
 </template>

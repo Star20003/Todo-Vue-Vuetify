@@ -76,4 +76,5 @@ function updateTime(newTime) {
 .v-time-picker {
   z-index: 9999 !important;
 }
+
 </style>

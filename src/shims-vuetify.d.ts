@@ -3,7 +3,8 @@ declare module 'vuetify/components'
 declare module 'vuetify/directives'
 
 declare module '*.vue' {
-  import { DefineComponent } from 'vue'
+  import type { DefineComponent } from 'vue'
   const component: DefineComponent<{}, {}, any>
   export default component
 }
+

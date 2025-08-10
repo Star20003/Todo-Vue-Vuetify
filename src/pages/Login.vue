@@ -1,34 +1,35 @@
 <template>
-  <div class="page-container animate-fade-slide">
-    <v-img :src="circleGroup" class="mt-n6" alt="circlegroup" width="250" height="250"/>
+  <v-container class="page-container animate-fade-slide" fluid>
+    <v-img :src="circleGroup" class="mt-n8 ml-n4" alt="circlegroup" width="250" height="250" />
 
     <router-link to="/auth/register">
-      <v-img :src="arrowIcon" class="arrowPosition arrow-bounce" alt="arrowIcon" width="34" height="71"/>
+      <v-img :src="arrowIcon" class="arrowPosition arrow-bounce" alt="arrowIcon" width="34" height="71" />
     </router-link>
 
-    <div class="flex justify-center items-center flex-col text-mt text-animate">
-      <span class="text-2xl font-semibold drop-shadow-2xl">
-        welcome Back !
-      </span>
-    </div>
+    <v-row justify="center" class="text-mt text-animate">
+      <v-col cols="12" class="text-center">
+        <span class="text-h5 font-weight-medium Amiri-semibold" style="direction: rtl;">!خوش برگشتی</span>
+      </v-col>
+    </v-row>
 
-    <div class="flex justify-end items-end mt-5">
-      <v-img :src="bgImg3" alt="bgImg2" width="20" height="210"/>
-    </div>
+    <v-row justify="end" class="mt-5">
+      <v-img :src="bgImg3" alt="bgImg3" width="20" height="210" />
+    </v-row>
 
-    <Form @submit="onSubmit" class="flex flex-col items-center !mt-16 !gap-5 form-animate">
-      <FormInput name="email" placeholderText="Enter your email"/>
-      <FormInput name="password" placeholderText="Enter your password"/>
+    <Form @submit="onSubmit" class="form-animate" style="display: flex; flex-direction: column; align-items: center; margin-top: 64px; gap: 20px;">
+      <FormInput name="email" placeholderText="ایمیل خود را وارد کنید" />
+      <FormInput name="password" placeholderText="رمز عبور خود را وارد کنید" />
 
-      <router-link to="/auth/register" class="flex !justify-start !items-start mt-2 text-[#36ACAC] font-semibold" style="margin-right: 205px;">Forget Password?</router-link>
-
-      <div class="mt-5 mb-14">
-        <Button label="Login" type="submit"/>
+      <div class="d-flex justify-end align-end">
+        <router-link to="/auth/register" style="color: #36ACAC; font-weight: 600; margin-top: 12px; direction: rtl; text-decoration: none;" class="vazirmatn-regular">رمز عبور را فراموش کرده‌اید؟</router-link>
+      </div>
+      <div style="margin-top: 25px; margin-bottom: 56px;">
+        <Button label="ورود" type="submit" />
       </div>
     </Form>
-
-  </div>
+  </v-container>
 </template>
+
 
 <script setup>
 import { ref } from 'vue'
@@ -46,8 +47,8 @@ const userStore = useUserStore()
 const router = useRouter()
 
 const LoginSchema = yup.object({
-    email: yup.string().email('Email must be valid').required('Email is required'),
-    password: yup.string().min(6, 'Password must be at least 6 characters').required('Password is required'),
+    email: yup.string().email('ایمیل معتبر نیست').required('ایمیل الزامی است'),
+    password: yup.string().min(6, 'رمز عبور باید حداقل ۶ کاراکتر باشد').required('رمز عبور الزامی است')
 })
 
 const { handleSubmit } = useForm({
@@ -102,6 +103,17 @@ const onSubmit = handleSubmit((values) => {
 }
 
 /* Animation Classes */
+
+.vazirmatn-regular {
+  font-family: 'Vazirmatn', sans-serif;
+  font-weight: 400;
+}
+
+.Amiri-semibold {
+  font-family: 'Amiri', serif;
+  font-weight: 600;
+}
+
 .animate-fade-slide {
   animation: fadeSlideIn 0.8s ease-out;
 }
@@ -129,3 +141,4 @@ const onSubmit = handleSubmit((values) => {
   margin-top: -120px;
 }
 </style>
+

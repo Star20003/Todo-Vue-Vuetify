@@ -1,67 +1,79 @@
 <template>
   <div class="pb-12">
-    <div class="relative bg-[#C7F3F3] min-h-[350px] rounded-b-3xl overflow-hidden">
-
-      <img :src="circleGroup2" alt="circleGroup2" class="absolute top-[-8px] left-0 w-[250px] z-10" />
+    <div class="relative" style="background-color: #C7F3F3; min-height: 350px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; overflow: hidden;">
+      <img
+        :src="circleGroup2"
+        alt="circleGroup2"
+        class="position-absolute"
+        style="left: 545px; width: 250px; z-index: 10;"
+      />
 
       <router-link to="/">
-        <img
+        <v-img
           :src="arrowIcon"
-          class="absolute ml-10 z-20 arrow-bounce"
           alt="arrowIcon"
           width="34"
           height="71"
-          style="margin-top: 80px;"
+          class="position-absolute arrow-bounce"
+          style="margin-left: 40px; margin-top: 70px; z-index: 20;"
         />
       </router-link>
 
-      <div class="absolute z-30" style="top: 77px; right: 20px">
-        <img :src="menu" alt="menu" width="25px" height="25px" />
+      <div class="position-absolute" style="top: 85px; right: 570px; z-index: 30;">
+        <v-img :src="menu" alt="menu" width="25" height="25" />
       </div>
 
       <div
-        class="absolute left-1/2 transform -translate-x-1/2 z-30 !rounded-full !bg-white !w-[125px] !h-[125px] border-[2px] flex items-center justify-center"
-        style="top: 120px; border-color: #2e9898; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);"
+        class="position-absolute d-flex align-center justify-center"
+        style="top: 120px; left: 50%; transform: translateX(-50%); width: 125px; height: 125px; border-radius: 9999px; background: white; border: 2px solid #2e9898; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25); z-index: 30;"
       >
         <input
           type="file"
           accept="image/*"
           @change="selectImage"
-          class="absolute inset-0 opacity-0 cursor-pointer z-10"
+          class="position-absolute"
+          style="inset: 0; opacity: 0; cursor: pointer; z-index: 10;"
         />
         <v-img
           :src="imageUrl"
           cover
-          class="w-full h-full !rounded-full !object-cover !absolute !bottom-[3px]"
+          class="position-absolute"
+          style="width: 100%; height: 100%; border-radius: 9999px; object-fit: cover; bottom: 3px;"
         />
       </div>
 
       <div
-        class="absolute w-full flex justify-center"
-        style="top: 255px; left: 0; z-index: 40;"
+        class="position-absolute d-flex justify-center"
+        style="top: 255px; left: 0; width: 100%; z-index: 40;"
       >
         <span
-          class="!text-[#13A9A9] font-semibold text-xl fade-up delay-100 !mt-[38px]"
+          class="font-weight-semibold text-h6 fade-up delay-100 Amiri-semibold"
+          style="color: #13A9A9; margin-top: 38px;"
         >
-          welcome {{ userStore.currentUser?.fullName || 'Guest' }}
+          خوش آمدی {{ userStore.currentUser?.fullName || 'مهمان' }}
         </span>
       </div>
 
-      <div style="margin-top: 140px; margin-right: 70px !important;">
+      <div style="margin-top: 140px; margin-right: 70px;">
         <v-img :src="bgImg4" alt="bgImg4" width="180" height="184"/>
       </div>
     </div>
 
-    <div class="d-flex justify-end align-end mr-6 fade-up delay-200">
-      <span class="mt-5 text-md font-semibold drop-shadow-2xl text-shadow-xl">{{ greeting }}</span>
+    <div
+      class="d-flex justify-end align-end fade-up delay-200"
+      style="margin-right: 24px;"
+    >
+      <span class="mt-5 ml-4 text-body-2 font-weight-bold text-shadow-xl Amiri-semibold" style="font-size: 22px !important; font-weight: 700 !important;">
+        {{ greeting }}
+      </span>
     </div>
 
     <div class="d-flex justify-center align-center mt-5 fade-up delay-300">
       <Clock />
     </div>
 
-    <div class="d-flex justify-start align-start !pl-12 mt-5 fade-up delay-400">
-      <span class="mt-5 text-md font-semibold drop-shadow-2xl text-shadow-xl">Tasks List</span>
+    <div class="d-flex justify-end align-end fade-up delay-400" style="padding-right: 55px; margin-top: 20px;">
+      <span class="text-subtitle-1 font-weight-semibold text-shadow-xl Amiri-semibold" style="font-size: 16px !important; font-weight: 700 !important;">فهرست کارها</span>
     </div>
 
     <div class="fade-up delay-500">
@@ -100,11 +112,11 @@ function selectImage(event) {
 const greeting = computed(() => {
   const hour = new Date().getHours()
   if (hour >= 5 && hour < 12) {
-    return 'Good morning'
+    return 'صبح بخیر'
   } else if (hour >= 12 && hour < 18) {
-    return 'Good afternoon'
+    return 'ظهر بخیر'
   } else {
-    return 'Good evening'
+    return 'عصر بخیر'
   }
 })
 </script>
@@ -128,6 +140,16 @@ const greeting = computed(() => {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.vazirmatn-regular {
+  font-family: 'Vazirmatn', sans-serif;
+  font-weight: 400;
+}
+
+.Amiri-semibold {
+  font-family: 'Amiri', serif;
+  font-weight: 600;
 }
 
 .arrow-bounce {
