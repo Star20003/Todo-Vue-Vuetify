@@ -1,0 +1,55 @@
+{
+  "compilerOptions": {
+    // where your main source and destination code folder is.
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // Use native ES Modules
+    "module": "nodeNext",
+    "target": "ESNext",
+    "moduleResolution": "nodenext",
+
+    // Enable Node.js types and ESM-compatible libs
+    "types": ["node"],
+    "lib": ["ESNext"],
+
+    // show you the real place of the error in your TS files, not the compiled JS.
+    "sourceMap": true,
+
+    //creating .d.ts files --> These files describe the types and shapes of your code (what functions exist, what parameters they expect, etc)
+    "declaration": true,
+
+    //creates source maps for those declaration files, so debugging type errors in those is easier.
+    "declarationMap": true,
+
+    // If you access an array or object by index or key, TypeScript makes sure you check if the value exists
+    "noUncheckedIndexedAccess": true,
+
+    //Makes TypeScript handle optional properties more precisely
+    "exactOptionalPropertyTypes": true,
+
+    // This turns on many strict checks at once to catch potential bugs early.
+    "strict": true,
+
+    // Tells TypeScript how to understand and convert that JSX syntax correctly
+    //"jsx": "react-jsx",
+
+    // “don’t change my import/export lines when making JavaScript, keep them exactly as I wrote them.” (useful for vite)
+    "verbatimModuleSyntax": true,
+
+    //Ensures that each file can be compiled on its own without depending on other files
+    "isolatedModules": true,
+
+    //Makes TypeScript warn if you import a module but never use any of its exports, and that import might cause side effects.
+    "noUncheckedSideEffectImports": true,
+
+    //Forces TypeScript to treat all files as ES modules, even if it’s unsure (import/export)
+    "moduleDetection": "force",
+
+    //Skips type-checking of external libraries’ declaration files (.d.ts)
+    "skipLibCheck": true,
+
+    //Allows you to import modules that don’t have a default export using default import syntax
+    "allowSyntheticDefaultImports": true,
+  }
+}
