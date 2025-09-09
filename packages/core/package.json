@@ -1,0 +1,10 @@
+{
+    "name": "@core",
+    "exports": {
+        ".": {
+            "import": "./src/index.ts",
+            "types": "./dist/index.d.ts",
+            "default": "./src/index.ts"
+        }
+    }
+}
